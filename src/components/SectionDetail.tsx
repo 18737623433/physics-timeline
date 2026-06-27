@@ -70,8 +70,8 @@ const SectionDetail: React.FC<SectionDetailProps> = ({ isOpen, onClose, data }) 
             </div>
           )}
 
-          {/* 右侧：文案区 */}
-          <div className="section-detail-info" style={{ marginBottom: data.type !== 'text' ? '48px' : '0' }}>
+          {/* 右侧：文案区 style={{ marginBottom: data.type !== 'text' ? '48px' : '0' }}*/}
+          <div className="section-detail-info" >
             <h2 className="section-detail-title">{data.title}</h2>
             <div className="section-detail-text">
               <p>{data.description}</p>
