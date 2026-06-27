@@ -38,7 +38,7 @@ const TimelineSelection: React.FC<TimelineSelectionProps> = ({
           ) : (
             <img
               className="timeline-slide__img"
-              src={item.img}
+              src={item.img[0]}
               alt={item.title}
               onClick={() => onSelect(item)}
             />
