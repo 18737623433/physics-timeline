@@ -1,0 +1,134 @@
+.timeline-nav {
+  flex-shrink: 0;
+  width: 100vw;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 100;
+  position: fixed;
+  bottom: 26px;
+}
+
+.timeline-nav__inner {
+  position: relative;
+  padding: 0;
+}
+
+/* 导航项容器 —— 定位于轨道线基准处 */
+.nav-item {
+  position: absolute;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.nav-item:hover {
+  opacity: 0.8;
+}
+
+.nav-item.active {
+  opacity: 1;
+  z-index: 10;
+}
+
+/* 时间长方形色块 (Pill) */
+.nav-pill {
+  background: #dedede;
+  padding: 6px 16px;
+  border-radius: 4px;
+  margin-bottom: -15px;
+  transform-origin: center center;
+  transform: scale(0.85);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.nav-item.active .nav-pill {
+  transform: scale(1.15);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(150, 162, 255, 0.4);
+}
+
+.nav-pill .year {
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  position: absolute;
+  top: -40px;
+  transform: translateX(calc(-50% + 32px));
+  z-index: 100;
+  white-space: nowrap;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* 事件文字区 (悬浮在色块上方) */
+.nav-event-title {
+  color: #EAECEF;
+  font-size: 12px;
+  line-height: 1.4;
+  width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: absolute;
+  top: -70px;
+}
+
+.nav-event-title span {
+  display: inline-block;
+  font-size: 12px;
+  transform: scale(0.75);
+  transform-origin: left center;
+  white-space: normal;
+}
+
+.nav-item.active .nav-event-title {
+  color: #fff;
+  /* transform: translateY(-10px); */
+}
+
+/* 圆形图标占位符 */
+.nav-event-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+/* 临时占位星标 */
+.nav-event-icon::after {
+  content: '★';
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1;
+  transform: translateY(0px);
+}
+
+/* 导航轨道线 */
+.nav-track {
+  position: absolute;
+  bottom: 16px;
+  transform: translateY(50%);
+  height: 1px;
+  background: #D0D6DF;
+  z-index: 1;
+}
+
+.nav-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #96a2ff, #c8b6ff);
+  border-radius: 1px;
+}

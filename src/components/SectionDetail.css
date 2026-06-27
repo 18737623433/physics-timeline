@@ -1,0 +1,210 @@
+.section-detail-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--vh, 1vh) * 100);
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.section-detail-modal {
+  background: #48b4ac;
+  background-image: radial-gradient(circle at center, #53c4ba 0%, #3a978f 100%);
+  border-radius: 8px;
+  width: 90%;
+  max-height: calc(var(--vh, 1vh) * 85);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  animation: slideUp 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  color: #fff;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px) scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* --- Content 区域 --- */
+.section-detail-content {
+  display: flex;
+  flex-direction: row;
+  padding: 40px 30px 0 30px;
+  gap: 24px;
+  overflow: hidden;
+}
+
+/* --- 左侧区域：图片和控制栏 --- */
+.section-detail-left {
+  flex: 0 0 50%;
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-detail-main-img {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.section-detail-gallery-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-detail-thumbnails {
+  display: flex;
+  gap: 8px;
+}
+
+.section-detail-thumbnails .thumbnail {
+  width: 40px;
+  height: 26px;
+  object-fit: cover;
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+  border: 1px solid transparent;
+}
+
+.section-detail-thumbnails .thumbnail.active,
+.section-detail-thumbnails .thumbnail:hover {
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.section-detail-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.section-detail-arrows button {
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.section-detail-arrows button:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* --- 右侧区域：文本 --- */
+.section-detail-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding-right: 16px;
+}
+
+/* 文字型条目：图片区缺席时，文案区占满整行 */
+.section-detail-info:only-child {
+  flex: 1 1 100%;
+  max-width: 100%;
+}
+
+/* 美化右侧滚动条（可选） */
+.section-detail-info::-webkit-scrollbar {
+  width: 6px;
+}
+
+.section-detail-info::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.section-detail-info::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.section-detail-info::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.section-detail-title {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0 0 20px 0;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+.section-detail-text {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: pre-line;
+}
+
+.section-detail-text p {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* --- 底部 Footer --- */
+.section-detail-footer {
+  padding: 10px 10px 8px 40px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.section-detail-close-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+
+.section-detail-close-btn:hover {
+  color: #fff;
+}
